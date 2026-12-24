@@ -64,36 +64,14 @@ tag:
 ##  **Python `struct` 与 `bytes` 的真实工作机制**
 
 - Python 的整数 `0xDEADBEEF` 是抽象数字，无法直接写进二进制文件或发给 Socket；必须转换成原始字节序列 `bytes`（即 `b'\xef\xbe\xad\xde'`，本质是长度为 4 的 `0~255` 整数数组 `[239, 190, 173, 222]`）。
-
-- ```
-  struct.pack('<I', 0xDEADBEEF)
-  ```
-
-   里的格式串由两部分组成：    
-
+- **struct.pack('<I', 0xDEADBEEF)** 里的格式串由两部分组成：    
   - **端序前缀**：`<`（小端，**关闭对齐填充**）、`>`（大端，关闭填充）、`!`（网络序，等价于 `>`）。
-
-  - 类型字符
-
-    ：大写 = 
-
-    无符号
-
-    ，小写 = 
-
-    有符号
-
-    ：    
-
+  - 类型字符：大写 = 无符号，小写 = 有符号：    
     - `B` / `b`：1 字节（`uint8_t` / `int8_t`）
     - `H` / `h`：2 字节（`uint16_t` / `int16_t`）
     - `I` / `i`：4 字节（`uint32_t` / `int32_t`）
     - `Q` / `q`：8 字节（`uint64_t` / `int64_t`）
-
-- 常用配套 API
-
-  ：    
-
+- 常用配套 API：    
   - 打包：`raw = struct.pack('<I', 0xDEADBEEF)`
   - 解包：`val, = struct.unpack('<I', raw)`（注意 `unpack` **永远返回元组**，只有一个字段时记得写逗号解包或取 `[0]`）
   - 可视化：`raw.hex(' ').upper()` → `'EF BE AD DE'`
