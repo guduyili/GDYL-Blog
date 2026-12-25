@@ -1,0 +1,1072 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color" content="#3367D6">
+  <link rel="apple-touch-icon" href="/icons-192.png">
+  <link rel="manifest" href="/manifest.json">
+  
+  <meta name="generator" content="Hexo 7.3.0">
+
+  
+
+  
+
+  
+    <meta name="author" content="[object Object]">
+  
+
+  
+
+  
+
+  <title>逆向初步学习文档 | GuDu-Blog</title>
+
+  
+
+  
+    <link rel="shortcut icon" href="/favicon.ico">
+  
+
+  
+
+  
+
+  
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+  
+
+  
+<link rel="stylesheet" href="/css/style.css">
+
+<!-- hexo injector head_end start --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css" integrity="sha256-TThEtR+XalhWKkfF383YLOrI50NGNeIqrzS+q08afrY=" crossorigin="anonymous"><!-- hexo injector head_end end --></head>
+<body>
+  <div class="root-container">
+    
+<!-- header container -->
+<header class="header-container post">
+  
+    <div class="post-image" style="background-image: url(https://imgs.aixifan.com/o_1dj1ntbbl13km9jpf9j9a49ag2k.jpg)"></div>
+  
+
+  <!-- navbar -->
+<nav class="navbar">
+  <div class="navbar-content">
+    <!-- logo -->
+    <div class="navbar-logo">
+      <a href="/">
+        
+          GuDu-Blog
+        
+      </a>
+    </div>
+    <!-- link -->
+    <div class="navbar-link">
+      <div class="navbar-btn">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <ul class="navbar-list">
+        
+          <li class="navbar-list-item"><a href="/">Home</a></li>
+        
+          <li class="navbar-list-item"><a href="/archives">Archives</a></li>
+        
+          <li class="navbar-list-item"><a href="/links">Links</a></li>
+        
+          <li class="navbar-list-item"><a href="/about">About</a></li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    <div class="header-content">
+      <div class="post-text layout-block">
+        <div class="layout-margin">
+          <h1 class="title-wrap">逆向初步学习文档</h1>
+          <h2 class="title-sub-wrap">
+            <strong>Guduyili</strong>
+            <span>发布于</span>
+            <time class="article-date" datetime="2026-12-23T00:00:00.000Z" itemprop="datePublished">2026-12-23</time>
+          </h2>
+          
+            <h2 class="last-time">
+              <span>最后更新于</span>
+              <time class="article-updated" datetime="2026-12-25T15:06:40.080Z" itemprop="dateUpdated">2026-12-25</time>
+            </h2>
+          
+          
+            <h2 id="/2026/12/23/CTF/PWN_Learning/" class="title-sub-wrap leancloud_visitors" data-flag-title="逆向初步学习文档">
+              <em>文章访问量</em>
+              <i class="leancloud-visitors-count"></i>
+            </h2>
+          
+          <ul class="wrap-list dark">
+  
+    <li><a href="/categories/CTF/">📒 CTF</a></li>
+    
+</ul>
+          <ul class="wrap-list dark">
+  
+    <li><a href="/tags/CTF/">🏷️ CTF</a></li>
+  
+</ul>
+        </div>
+      </div>
+    </div>
+  
+
+  
+  
+  
+</header>
+
+    <!-- 文章 -->
+
+<!-- 文章内容 -->
+<div class="body-container">
+  <article class="content-container layout-block post-container">
+    <div class="article-info">
+      
+      
+      
+      
+      <section class="article-entry markdown-body layout-margin content-padding--large soft-size--large soft-style--box">
+        <!-- toc -->
+
+<ul>
+<li><a href="#1223-day1">12.23 Day1</a><ul>
+<li><a href="#%E7%BB%93%E6%9E%84%E4%BD%93%E5%86%85%E5%AD%98%E5%AF%B9%E9%BD%90%E5%92%8C-prama-packpush1">结构体内存对齐和 #prama pack(push,1)</a></li>
+<li><a href="#2%E4%BD%8D%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B61%E4%B8%AA%E5%AD%97%E8%8A%82">2位十六进制=1个字节</a></li>
+<li><a href="#%E5%B0%8F%E7%AB%AF%E5%BA%8F%E5%92%8C%E5%A4%A7%E7%AB%AF%E5%BA%8F"><strong>「小端序」和「大端序」</strong></a></li>
+<li><a href="#python-struct-%E4%B8%8E-bytes-%E7%9A%84%E7%9C%9F%E5%AE%9E%E5%B7%A5%E4%BD%9C%E6%9C%BA%E5%88%B6"><strong>Python <code>struct</code> 与 <code>bytes</code> 的真实工作机制</strong></a></li>
+<li><a href="#uint8_t-uint16_t-uint32_t-%E7%9A%84%E8%A1%A8%E7%A4%BA%E4%B8%8E%E5%85%B3%E7%B3%BB"><strong><code>uint8_t</code>、<code>uint16_t</code>、<code>uint32_t</code> 的表示与关系</strong></a></li>
+<li><a href="#%E5%B7%A6%E7%A7%BB-%E5%92%8C%E5%8F%B3%E7%A7%BB"><strong>左移 <code>&lt;&lt;</code> 和右移 <code>&gt;&gt;</code></strong></a><ul>
+<li><a href="#1-%E5%B7%A6%E7%A7%BB-x-n"><strong>1. 左移 <code>x &lt;&lt; n</code></strong></a></li>
+<li><a href="#2-%E5%8F%B3%E7%A7%BB-x-n%E9%9A%90%E8%97%8F%E5%A4%A7%E5%9D%91%E6%9C%89%E7%AC%A6%E5%8F%B7-vs-%E6%97%A0%E7%AC%A6%E5%8F%B7"><strong>2. 右移 <code>x &gt;&gt; n</code>（隐藏大坑：有符号 vs 无符号！）</strong></a></li>
+</ul>
+</li>
+<li><a href="#%E8%80%83%E5%AF%9F%E7%82%B9">考察点</a><ul>
+<li><a href="#%E8%80%83%E5%AF%9F%E7%82%B9-1%E4%B8%93%E4%B8%9A%E7%BC%96%E7%A8%8B-40-%E5%88%86%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E5%88%86%E5%9D%97-%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE%E9%98%B2%E9%94%99%E4%BD%8D"><strong>考察点 1（专业编程 40 分）：加密算法分块 &amp; 网络协议防错位</strong></a></li>
+<li><a href="#%E8%80%83%E5%AF%9F%E7%82%B9-2%E9%80%86%E5%90%91%E5%88%86%E6%9E%90-30-%E5%88%86%E7%A7%92%E8%AF%BB-ida-%E9%87%8C%E7%9A%84%E5%80%92%E7%9D%80%E9%95%BF%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%B8%B8%E9%87%8F"><strong>考察点 2（逆向分析 30 分）：秒读 IDA 里的“倒着长的字符串常量”</strong></a></li>
+<li><a href="#%E8%80%83%E5%AF%9F%E7%82%B9-3%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98-pwn-30-%E5%88%86pwntools-%E8%A6%86%E7%9B%96%E8%BF%94%E5%9B%9E%E5%9C%B0%E5%9D%80%E7%9A%84%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86"><strong>考察点 3（漏洞挖掘 / Pwn 30 分）：<code>pwntools</code> 覆盖返回地址的底层原理</strong></a></li>
+<li><a href="#%E8%80%83%E5%AF%9F%E7%82%B9-4%E7%BB%BC%E5%90%88%E9%81%BF%E5%9D%91%E7%AB%AF%E5%BA%8F-%E6%9C%89%E6%97%A0%E7%AC%A6%E5%8F%B7%E7%BB%84%E5%90%88%E9%99%B7%E9%98%B1"><strong>考察点 4（综合避坑）：端序 + 有无符号组合陷阱</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#1224-day2">12.24 Day2</a><ul>
+<li><a href="#rc4%E6%B5%81%E5%AF%86%E7%A0%81">RC4流密码</a></li>
+<li><a href="#tea%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%8164%E4%BD%8D%E5%88%86%E5%9D%9732%E8%BD%AE%E9%95%9C%E5%83%8F%E5%80%92%E9%80%80">TEA分组密码（64位分块+32轮镜像倒退）</a></li>
+<li><a href="#xtea-%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81tea-%E7%9A%84%E5%8D%87%E7%BA%A7%E7%89%88%E8%AE%B0%E4%BD%8F-3-%E5%A4%84%E5%8F%98%E5%8C%96"><strong>XTEA 分组密码（TEA 的升级版，记住 3 处变化）</strong></a></li>
+<li><a href="#base64-%E4%B8%8E%E9%AD%94%E6%94%B9%E7%A0%81%E8%A1%A8-base64%E5%8E%9F%E7%90%86-3-%E8%A1%8C%E7%A7%92%E8%A7%A3"><strong>Base64 与魔改码表 Base64（原理 + 3 行秒解）</strong></a></li>
+<li><a href="#%E4%BB%A5%E4%B8%8A%E5%9B%9B%E7%A7%8D%E5%8A%A0%E5%AF%86%E7%9A%84%E8%AE%B0%E5%BF%86%E5%92%8C%E7%90%86%E8%A7%A3%E6%96%B9%E5%BC%8F">以上四种加密的记忆和理解方式</a><ul>
+<li><a href="#1-rc4%E4%B8%BA%E4%BB%80%E4%B9%88%E6%B4%97%E7%89%8C-256-%E6%AC%A1-%E5%8F%96%E7%AC%AC%E4%B8%89%E5%BC%A0%E7%89%8C"><strong>1. RC4：为什么“洗牌 256 次 + 取第三张牌”？</strong></a></li>
+<li><a href="#2-tea%E5%85%AC%E5%BC%8F%E8%BF%99%E4%B9%88%E9%95%BF%E6%80%8E%E4%B9%88%E8%AE%B0%E5%BE%97%E4%BD%8F%E5%85%88%E7%9C%8B%E6%87%82%E5%B7%A6%E5%8F%B3%E5%8D%8A%E5%9D%97%E4%BA%92%E6%90%93feistel"><strong>2. TEA：公式这么长怎么记得住？先看懂“左右半块互搓（Feistel）”</strong></a></li>
+<li><a href="#3-xtea-%E5%88%B0%E5%BA%95%E6%94%B9%E4%BA%86%E5%93%AA%E4%B8%A4%E5%A4%84%E5%AF%B9%E7%85%A7-tea-%E4%B8%80%E7%9B%AE%E4%BA%86%E7%84%B6"><strong>3. XTEA 到底改了哪两处？（对照 TEA 一目了然）</strong></a></li>
+<li><a href="#4-%E9%AD%94%E6%94%B9-base64strmaketrans-%E4%B8%BA%E4%BB%80%E4%B9%88-2-%E8%A1%8C%E5%B0%B1%E8%83%BD%E8%A7%A3"><strong>4. 魔改 Base64：<code>str.maketrans</code> 为什么 2 行就能解？</strong></a></li>
+</ul>
+</li>
+<li><a href="#%E7%BC%96%E8%AF%91%E5%99%A8%E5%9C%A8-tea_encrypt-%E9%87%8C%E8%97%8F%E4%BA%86%E4%BB%80%E4%B9%88%E9%9A%9C%E7%9C%BC%E6%B3%95"><strong>编译器在 <code>tea_encrypt</code> 里藏了什么“障眼法”？</strong></a></li>
+</ul>
+</li>
+<li><a href="#1225-day3">12.25 DAY3</a><br>- <a href="#aes-%E4%B8%8E%E5%9B%BD%E5%AF%86-sm4-%E7%9A%84%E5%88%86%E7%BB%84%E6%A8%A1%E5%BC%8F-iv-%E4%B8%8E-pkcs7-%E5%A1%AB%E5%85%85"><strong>AES 与国密 SM4 的分组模式、IV 与 PKCS#7 填充</strong></a><br>- <a href="#%E7%9F%A5%E8%AF%86%E7%82%B9-2%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%89%E6%9C%89-sha-256-%E6%88%96-aes-cbc-%E8%BF%98%E4%B8%8D%E5%A4%9F%E5%BF%85%E9%A1%BB%E4%B8%8A-encrypt-then-mac"><strong>知识点 2：为什么光有 SHA-256 或 AES-CBC 还不够？必须上 <code>Encrypt-then-MAC</code></strong></a><br>- <a href="#%E7%9F%A5%E8%AF%86%E7%82%B9-3%E9%9D%9E%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86-rsa1-%E8%A1%8C-python-%E6%95%B0%E5%AD%A6%E5%BA%95%E8%95%B4-vs-%E5%B7%A5%E7%A8%8B%E6%B7%B7%E5%90%88%E5%8A%A0%E5%AF%86"><strong>知识点 3：非对称加密 RSA（1 行 Python 数学底蕴 vs 工程混合加密）</strong></a><br>- <a href="#%E7%9F%A5%E8%AF%86%E7%82%B9-4%E6%AF%8F%E6%97%A5%E7%A9%BF%E6%8F%92-c-%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80reverse-pwn-%E5%BF%85%E7%9C%8B%E7%9A%84-3-%E4%B8%AA%E9%9A%90%E8%97%8F%E7%89%B9%E5%BE%81"><strong>知识点 4（每日穿插 C++ 内存布局）：Reverse &amp; Pwn 必看的 3 个隐藏特征</strong></a></li>
+</ul>
+<!-- tocstop -->
+
+<p>[TOC]</p>
+<h1><span id="1223-day1">12.23 Day1</span></h1><h2><span id="结构体内存对齐和-prama-packpush1">结构体内存对齐和 #prama pack(push,1)</span></h2><ul>
+<li>两条计算规则<ul>
+<li>每个成员的起始偏移量，必须是<strong>自身大小（对齐值）</strong>的整数倍，不够就插空洞字节（Padding)</li>
+<li>整个结构体的总大小，必须是<strong>所有成员中最大对齐值的整数倍</strong>，不够就在末尾补空洞</li>
+</ul>
+</li>
+</ul>
+<p><strong>必须按代码写的顺序依次上架</strong>，且<strong>一个成员不能跨排切开</strong></p>
+<p>比如uinit8_t,uinit16_t,uinit32_t,对应1字节，2字节，4字节</p>
+<p>形象化比喻为排满两排，每排四个格子，第一排：uinit8_t,uinit16_t占据三个格子，和一个空洞</p>
+<p>第二排：uinit32_t刚好排满四个格子</p>
+<p>故此uinit8_t,uinit16_t,uinit32_t,或uinit32_t,uinit8_t,uinit16_t的</p>
+<p><strong>结构体的声明顺寻也会影响其对应的sizeof大小和对应的字节偏移量的位置</strong></p>
+<h2><span id="2位十六进制x3d1个字节">2位十六进制=1个字节</span></h2><ul>
+<li>计算机内存最小编址单位是 <strong>1 字节（Byte）= 8 个二进制位（bit）</strong>，范围 <code>0</code> ~ <code>255</code>。</li>
+<li>1 位十六进制（<code>0</code> ~ <code>F</code>） 正好表示 <strong>4 个二进制位</strong>，因此 <strong>2 位十六进制 = 8 bit = 1 字节</strong>（<code>00</code>~`FF`）。</li>
+<li>所以 32 位整数 <code>0xDEADBEEF</code>（8 位十六进制）拆开正好是 <strong>4 个字节</strong><ul>
+<li><strong>最高位字节（MSB，权重最大）</strong>：<code>DE</code></li>
+<li><strong>次高位</strong>：<code>AD</code></li>
+<li><strong>次低位</strong>：<code>BE</code></li>
+<li><strong>最低位字节（LSB，权重最小）</strong>：<code>EF</code></li>
+</ul>
+</li>
+</ul>
+<h2><span id="小端序和大端序"><strong>「小端序」和「大端序」</strong></span></h2><p>把内存想象成一排带门牌号（地址）的格子，每格只能放 <strong>1 个字节</strong>，门牌号从小到大（低地址 → 高地址）：</p>
+<table>
+<thead>
+<tr>
+<th>端序类型</th>
+<th>摆放规则（口诀）</th>
+<th><code>0xDEADBEEF</code> 内存排布（低地址 → 高地址）</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>小端序（Little-Endian）</strong></td>
+<td><strong>低位放低地址</strong>（低对低、高对高）</td>
+<td><code>EF</code> <code>BE</code> <code>AD</code> <code>DE</code></td>
+<td><strong>x86 / x86-64 PC</strong>、绝大多数 ARM 手机/板子</td>
+</tr>
+<tr>
+<td><strong>大端序（Big-Endian）</strong></td>
+<td><strong>高位放低地址</strong>（符合人眼从左往右读）</td>
+<td><code>DE</code> <code>AD</code> <code>BE</code> <code>EF</code></td>
+<td><strong>TCP/IP 网络协议</strong>、部分路由器 MIPS 固件</td>
+</tr>
+</tbody></table>
+<p><strong>两个“不受端序影响”的例外（必记）</strong>：</p>
+<ol>
+<li><strong>单字节整数</strong>（<code>uint8_t</code> / <code>char</code>）：只有 1 字节，不存在先后顺序。</li>
+<li><strong>字符串 / 字节数组</strong>：例如 <code>"TACTICAL"</code>（<code>54 41 43 54 49 43 41 4C</code>）本质是 8 个独立的单字节字符，<strong>无论大端还是小端都永远按正序存放在内存中，绝不会倒过来</strong>。</li>
+</ol>
+<p><strong>为什么 CPU 偏爱小端序？</strong></p>
+<ul>
+<li>强制截断类型极其方便：假设地址 <code>0x1000</code> 存着 <code>uint32_t x = 0x00000042</code>（小端存为 <code>42 00 00 00</code>），CPU 想把它当 <code>uint8_t</code> 或 <code>uint16_t</code> 读时，<strong>不需要移动指针</strong>，直接从 <code>0x1000</code> 读 1 字节就是 <code>0x42</code>、读 2 字节就是 <code>0x0042</code>。</li>
+</ul>
+<h2><span id="python-struct-与-bytes-的真实工作机制"><strong>Python <code>struct</code> 与 <code>bytes</code> 的真实工作机制</strong></span></h2><ul>
+<li>Python 的整数 <code>0xDEADBEEF</code> 是抽象数字，无法直接写进二进制文件或发给 Socket；必须转换成原始字节序列 <code>bytes</code>（即 <code>b'\xef\xbe\xad\xde'</code>，本质是长度为 4 的 <code>0~255</code> 整数数组 <code>[239, 190, 173, 222]</code>）。</li>
+<li><strong>struct.pack(‘&lt;I’, 0xDEADBEEF)</strong> 里的格式串由两部分组成：    <ul>
+<li><strong>端序前缀</strong>：<code>&lt;</code>（小端，<strong>关闭对齐填充</strong>）、<code>&gt;</code>（大端，关闭填充）、<code>!</code>（网络序，等价于 <code>&gt;</code>）。</li>
+<li>类型字符：大写 = 无符号，小写 = 有符号：    <ul>
+<li><code>B</code> / <code>b</code>：1 字节（<code>uint8_t</code> / <code>int8_t</code>）</li>
+<li><code>H</code> / <code>h</code>：2 字节（<code>uint16_t</code> / <code>int16_t</code>）</li>
+<li><code>I</code> / <code>i</code>：4 字节（<code>uint32_t</code> / <code>int32_t</code>）</li>
+<li><code>Q</code> / <code>q</code>：8 字节（<code>uint64_t</code> / <code>int64_t</code>）</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>常用配套 API：    <ul>
+<li>打包：<code>raw = struct.pack('&lt;I', 0xDEADBEEF)</code></li>
+<li>解包：<code>val, = struct.unpack('&lt;I', raw)</code>（注意 <code>unpack</code> <strong>永远返回元组</strong>，只有一个字段时记得写逗号解包或取 <code>[0]</code>）</li>
+<li>可视化：<code>raw.hex(' ').upper()</code> → <code>'EF BE AD DE'</code></li>
+<li>单整数替代写法：<code>(0xDEADBEEF).to_bytes(4, 'little')</code> 与 <code>int.from_bytes(raw, 'little')</code> 效果完全等价；但多字段协议头（如 <code>&gt;HBI</code>）用 <code>struct</code> 一次搞定更高效。</li>
+</ul>
+</li>
+</ul>
+<h2><span id="uint8_t-uint16_t-uint32_t-的表示与关系"><strong><code>uint8_t</code>、<code>uint16_t</code>、<code>uint32_t</code> 的表示与关系</strong></span></h2><p>这三个名字来自 C99 标准头文件 <code>&lt;stdint.h&gt;</code>，拆开看非常直白：</p>
+<ul>
+<li><code>u</code> = <code>unsigned</code>（无符号，只存非负整数，没有正负号位）</li>
+<li><code>int</code> = <code>integer</code>（整数）</li>
+<li><code>8 / 16 / 32</code> = <strong>二进制位数（bit）</strong></li>
+<li><code>_t</code> = <code>type</code>（类型后缀）</li>
+</ul>
+<p>因为 <strong>8 个二进制位 = 1 字节（Byte） = 2 位十六进制数</strong>，它们三者呈<strong>倍增包含关系</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>C 类型</th>
+<th align="center">位数 (bit)</th>
+<th align="center">字节数 (Byte)</th>
+<th align="center">十六进制位数</th>
+<th>取值范围（十进制）</th>
+<th>十六进制范围</th>
+<th>x86-64 对应寄存器</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>uint8_t</code></td>
+<td align="center">8 位</td>
+<td align="center">1 字节</td>
+<td align="center"><strong>2 位</strong></td>
+<td><code>0</code> ~ <code>255</code></td>
+<td><code>0x00</code> ~ <code>0xFF</code></td>
+<td><code>AL</code> / <code>BL</code> / <code>CL</code></td>
+</tr>
+<tr>
+<td><code>uint16_t</code></td>
+<td align="center">16 位</td>
+<td align="center">2 字节</td>
+<td align="center"><strong>4 位</strong></td>
+<td><code>0</code> ~ <code>65,535</code></td>
+<td><code>0x0000</code> ~ <code>0xFFFF</code></td>
+<td><code>AX</code> / <code>BX</code> / <code>CX</code></td>
+</tr>
+<tr>
+<td><code>uint32_t</code></td>
+<td align="center">32 位</td>
+<td align="center">4 字节</td>
+<td align="center"><strong>8 位</strong></td>
+<td><code>0</code> ~ <code>4,294,967,295</code></td>
+<td><code>0x00000000</code> ~ <code>0xFFFFFFFF</code></td>
+<td><code>EAX</code> / <code>EBX</code> / <code>ECX</code></td>
+</tr>
+</tbody></table>
+<p><strong>它们在内部是怎么嵌套的？</strong></p>
+<ol>
+<li>就像俄罗斯套娃：**1 个 <code>uint32_t</code> = 2 个 <code>uint16_t</code> = 4 个 <code>uint8_t</code>**。</li>
+<li>在 C 语言里把宽类型强制转成窄类型（例如 <code>(uint8_t)x</code>），本质就是<strong>保留最低位、直接扔掉高位多余的字节</strong>（数学上等价于对 2^8 = 256 或 2^{16} = 65536 取模）：    <ul>
+<li>设 <code>uint32_t y = 0x12345678;</code></li>
+<li>强转为 <code>(uint16_t)y</code> → 扔掉高 2 字节 <code>12 34</code>，只留低 2 字节 → <strong><code>0x5678</code></strong></li>
+<li>强转为 <code>(uint8_t)y</code> → 扔掉高 3 字节 <code>12 34 56</code>，只留最低 1 字节 → <strong><code>0x78</code></strong></li>
+</ul>
+</li>
+</ol>
+<h2><span id="左移-ltlt-和右移-gtgt"><strong>左移 <code>&lt;&lt;</code> 和右移 <code>&gt;&gt;</code></strong></span></h2><p><strong>先记住第一条铁律：移位永远是按「二进制位（bit）」移动，不是按十六进制位数移动！</strong></p>
+<ul>
+<li>移动 <strong>1 位</strong> = 移动 1 个二进制 <code>0/1</code></li>
+<li>移动 <strong>4 位</strong> = 移动 1 位十六进制数</li>
+<li>移动 <strong>8 位</strong> = 移动 1 个字节（2 位十六进制数）</li>
+</ul>
+<h4><span id="1-左移-x-ltlt-n"><strong>1. 左移 <code>x &lt;&lt; n</code></strong></span></h4><p>把 <code>x</code> 的 32 个二进制位整体往<strong>左</strong>推 <code>n</code> 格：</p>
+<ul>
+<li><strong>最左边挤出去的 <code>n</code> 位</strong>：直接<strong>丢弃</strong>（如果 <code>x</code> 是无符号 <code>uint32_t</code>）；</li>
+<li><strong>最右边空出来的 <code>n</code> 位</strong>：全部**补 <code>0</code>**。</li>
+<li>数学效果（不溢出时）：每左移 1 位，相当于乘以 222。</li>
+</ul>
+<h4><span id="2-右移-x-gtgt-n隐藏大坑有符号-vs-无符号"><strong>2. 右移 <code>x &gt;&gt; n</code>（隐藏大坑：有符号 vs 无符号！）</strong></span></h4><p>把 <code>x</code> 的 32 个二进制位整体往<strong>右</strong>推 <code>n</code> 格，<strong>最右边挤出去的 <code>n</code> 位丢弃</strong>；但<strong>最左边空出来的 <code>n</code> 位补什么，取决于数据类型</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>数据类型</th>
+<th>右移方式</th>
+<th>高位空位补什么</th>
+<th>实测举例（右移 24 位：<code>0x80000000 &gt;&gt; 24</code>）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>uint32_t</code>（无符号）</strong></td>
+<td><strong>逻辑右移</strong></td>
+<td><strong>永远补 <code>0</code></strong></td>
+<td><code>0x00000080</code>（最高位 <code>1</code> 老实挪到了最低字节）</td>
+</tr>
+<tr>
+<td><strong><code>int32_t</code>（有符号负数）</strong></td>
+<td><strong>算术右移</strong>（x86 GCC）</td>
+<td><strong>补符号位 <code>1</code></strong></td>
+<td><code>0xFFFFFF80</code>（前面 24 位全被污染成 <code>F</code>！）</td>
+</tr>
+</tbody></table>
+<p>这就是注释里反复强调<strong>必须用 <code>uint32_t</code></strong> 的原因：如果 <code>x</code> 是有符号负数且高位为 <code>1</code>，右移时高位全补 <code>1</code>，待会儿做按位或 <code>|</code> 时会把左移出来的高 24 位全部刷成 <code>1</code>，结果彻底报错！</p>
+<h2><span id="考察点">考察点</span></h2><h4><span id="考察点-1专业编程-40-分加密算法分块-amp-网络协议防错位"><strong>考察点 1（专业编程 40 分）：加密算法分块 &amp; 网络协议防错位</strong></span></h4><ul>
+<li><strong>分组密码（Day 2 的 TEA / XTEA）</strong>：C 语言把 8 字节字符串 <code>"TEA_2027"</code> 强转成 <code>uint32_t v[2]</code> 时是按<strong>小端</strong>拆分的，Python 侧必须用 <code>struct.unpack('&lt;2I', b'TEA_2027')</code> 才能和 C 端算出完全一致的密文。</li>
+<li><strong>网络协议包头</strong>：网络规定大端（<code>&gt;HBI</code>），若误写成小端（<code>&lt;HBI</code>），长度 <code>8</code>（<code>00 00 00 08</code>）会被错解成 <code>0x08000000</code>（1.34 亿字节）。</li>
+<li><strong>超高频隐蔽坑（漏写前缀）</strong>：Python 里如果直接写 <code>struct.pack('HBI', ...)</code> 而**漏写 <code>&lt;</code> 或 <code>&gt;</code><strong>，默认前缀是 <code>@</code>（启用本机结构体对齐填充），打包出来是 <strong>8 字节</strong>而不是 7 字节！写协议时</strong>永远强制显式写 <code>&lt;</code> 或 <code>&gt;</code>**。</li>
+</ul>
+<h4><span id="考察点-2逆向分析-30-分秒读-ida-里的倒着长的字符串常量"><strong>考察点 2（逆向分析 30 分）：秒读 IDA 里的“倒着长的字符串常量”</strong></span></h4><ul>
+<li><p>编译器经常把 4/8 字节短字符串优化成一个整数直接比较，你在 IDA 伪代码里常会看到：  </p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c"><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">(</span>_DWORD <span class="token operator">*</span><span class="token punctuation">)</span>input <span class="token operator">==</span> <span class="token number">0x67616C66</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+</li>
+<li><p>因为 x86-64 是小端，最低位字节 <code>0x66</code>（<code>'f'</code>）放在 <code>input[0]</code>，从右往左按字节读就是 <code>66 6C 61 67</code> → **<code>"flag"</code>**！不懂小端会反着猜成 <code>"galf"</code>。</p>
+</li>
+</ul>
+<h4><span id="考察点-3漏洞挖掘-x2f-pwn-30-分pwntools-覆盖返回地址的底层原理"><strong>考察点 3（漏洞挖掘 / Pwn 30 分）：<code>pwntools</code> 覆盖返回地址的底层原理</strong></span></h4><ul>
+<li>第 3 周栈溢出把目标函数地址 <code>0x401186</code> 写进 64 位栈帧返回地址时，必须按小端发送 <code>86 11 40 00 00 00 00 00</code>。</li>
+<li><code>pwntools</code> 里高频使用的 <code>p32(addr)</code>、<code>p64(addr)</code>、<code>u64(data)</code>，底层就是今天学的 <strong><code>struct.pack('&lt;I', addr)</code><strong>、</strong><code>struct.pack('&lt;Q', addr)</code></strong> 和 **<code>struct.unpack('&lt;Q', data)[0]</code>**。</li>
+</ul>
+<h4><span id="考察点-4综合避坑端序-有无符号组合陷阱"><strong>考察点 4（综合避坑）：端序 + 有无符号组合陷阱</strong></span></h4><ul>
+<li><p>同样 4 字节 </p>
+<pre class="line-numbers language-none"><code class="language-none">EF BE AD DE<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>：    </p>
+<ul>
+<li><code>struct.unpack('&lt;I', raw)[0]</code>（无符号 <code>uint32_t</code>）= <strong><code>3735928559</code></strong></li>
+<li><code>struct.unpack('&lt;i', raw)[0]</code>（有符号 <code>int32_t</code>）= **<code>-559038737</code>**（因为最高位字节 <code>0xDE</code> 的最高二进制位是 <code>1</code>，按补码被解释成负数！）</li>
+</ul>
+</li>
+<li><p>解包前永远先核对两件事：<strong>端序（<code>&lt;</code> 还是 <code>&gt;</code>）</strong> + <strong>有无符号（大写还是小写）</strong>。</p>
+</li>
+</ul>
+<h1><span id="1224-day2">12.24 Day2</span></h1><h2><span id="rc4流密码">RC4流密码</span></h2><p>RC4 是加密和逆向考场里<strong>出现率最高、代码最短</strong>的流密码（核心不到 25 行），记住它的三段结构</p>
+<ol>
+<li><strong>核心状态：256 字节 S 盒（<code>S[0..255]</code>）</strong>：本质是一个装着 <code>0</code>~`255` 所有数字的置换数组。</li>
+<li>第一阶段 KSA（密钥调度——把牌洗乱）：    <ul>
+<li>先按顺序填好 <code>S[i] = i</code>（<code>0..255</code>）。</li>
+<li>用密钥循环打乱 256 次： <code>j = (j + S[i] + key[i % key_len]) &amp; 0xFF</code>，然后交换 <code>S[i]</code> 和 <code>S[j]</code>。</li>
+</ul>
+</li>
+<li>第二阶段 PRGA（伪随机流生成——发牌并加密）：    <ul>
+<li><strong>关键容易忘</strong>：进入 PRGA 前，下标 <strong><code>i</code> 和 <code>j</code> 必须重新清零（<code>i = 0, j = 0</code>）</strong>！</li>
+<li>每处理 1 字节明文：    <ol>
+<li><code>i = (i + 1) &amp; 0xFF</code></li>
+<li><code>j = (j + S[i]) &amp; 0xFF</code></li>
+<li>交换 <code>S[i]</code> 和 <code>S[j]</code></li>
+<li>取出密钥流字节 <code>k = S[(S[i] + S[j]) &amp; 0xFF]</code>，做 <strong><code>data[pos] ^= k</code></strong></li>
+</ol>
+</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li><strong>为什么加密和解密是同一套代码？</strong> 因为异或满足 <code>(A ^ k) ^ k == A</code>。只要重新初始化同一个 S 盒再跑一遍 <code>rc4_crypt</code>，密文就还原回明文。</li>
+<li><strong>两个工程避坑</strong>：① 必须加 <code>if (key_len == 0) return;</code> 防止 <code>% 0</code> 除零崩溃；② 所有下标加法后都要 <code>&amp; 0xFF</code>（等价 <code>% 256</code>）防越界。</li>
+</ul>
+<h2><span id="tea分组密码64位分块32轮镜像倒退">TEA分组密码（64位分块+32轮镜像倒退）</span></h2><p>与按字节流加密的 RC4 不同，TEA 是<strong>分组密码</strong>：一次吃进 <strong>64 位（8 字节）</strong>，拆成两个 32 位无符号整数 <code>(v0, v1)</code>，用 **128 位密钥 <code>k[0..3]</code>**（4 个 <code>uint32_t</code>）搅拌 32 轮。</p>
+<ol>
+<li><p><strong>标志性魔数</strong>：黄金比例常量 **<code>delta = 0x9E3779B9</code>**（逆向看到它基本锁定 TEA/XTEA/XXTEA）。</p>
+</li>
+<li><p>为什么解密能“完全倒推”回去？（Feistel 思想）：    </p>
+<ul>
+<li><p>加密每轮顺序：  </p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">① <span class="token builtin">sum</span> <span class="token operator">+=</span> delta
+
+② v0 <span class="token operator">+=</span> F1<span class="token punctuation">(</span>v1<span class="token punctuation">,</span> <span class="token builtin">sum</span><span class="token punctuation">,</span> k<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> k<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>   ← 只用 v1 和 <span class="token builtin">sum</span> 算一个扰动加到 v0 上
+
+③ v1 <span class="token operator">+=</span> F2<span class="token punctuation">(</span>v0<span class="token punctuation">,</span> <span class="token builtin">sum</span><span class="token punctuation">,</span> k<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">,</span> k<span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">)</span>   ← 只用刚算出的新 v0 和 <span class="token builtin">sum</span> 算扰动加到 v1 上<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+</li>
+<li><p>注意看第 ③ 步只读取 v0、不改 v0！所以解密时只要知道终态 </p>
+<p><strong>sum = (delta * 32) &amp; 0xFFFFFFFF</strong>，就能按完全相反的镜像顺序</p>
+<p>把每一步减回去：  </p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">① v1 <span class="token operator">-=</span> F2<span class="token punctuation">(</span>v0<span class="token punctuation">,</span> <span class="token builtin">sum</span><span class="token punctuation">,</span> k<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">,</span> k<span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">)</span>   ← 先还原 v1
+
+② v0 <span class="token operator">-=</span> F1<span class="token punctuation">(</span>v1<span class="token punctuation">,</span> <span class="token builtin">sum</span><span class="token punctuation">,</span> k<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> k<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>   ← 再还原 v0
+
+③ <span class="token builtin">sum</span> <span class="token operator">-=</span> delta<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
+</ul>
+</li>
+<li><p>跨语言（C ↔ Python）2 个死坑：    </p>
+<ul>
+<li><strong>坑 1（位宽溢出）</strong>：C 的 <code>uint32_t</code> 加法超 <code>0xFFFFFFFF</code> 会自动回绕；Python 的整数无限大，**每次 <code>+</code>、<code>-</code>、<code>&lt;&lt;</code> 都必须 <code>&amp; 0xFFFFFFFF</code>**，漏掉一处整块密文全错。</li>
+<li><strong>坑 2（8 字节拆块端序）</strong>：C 在 x86-64 小端机器上把 <code>"TEA_2027"</code> 拷贝进 <code>uint32_t v[2]</code>，等价于 Python **<code>struct.unpack('&lt;2I', b'TEA_2027')</code>**。</li>
+</ul>
+</li>
+</ol>
+<h2><span id="xtea-分组密码tea-的升级版记住-3-处变化"><strong>XTEA 分组密码（TEA 的升级版，记住 3 处变化）</strong></span></h2><p>标准 TEA 的密钥调度太死板（固定 <code>k[0..3]</code>），XTEA 做了两处升级：</p>
+<ol>
+<li><strong><code>sum</code> 的累加时机变了</strong>：不再在每轮开头加，而是在<strong>更新完 <code>v0</code> 之后、更新 <code>v1</code> 之前</strong>加 <code>delta</code>（因此同一轮里 <code>v0</code> 和 <code>v1</code> 用到的 <code>sum</code> 不同）。</li>
+<li>动态挑选子密钥：不再写死 k[0], k[1]，而是用 sum的特定比特位当索引：    <ul>
+<li>算 <code>v0</code> 时取 **<code>k[sum &amp; 3]</code>**（<code>sum</code> 的最低 2 位，范围 <code>0~3</code>）</li>
+<li>算 <code>v1</code> 时取 **<code>k[(sum &gt;&gt; 11) &amp; 3]</code>**（<code>sum</code> 第 11<del>12 位，范围 `0</del>3`）</li>
+</ul>
+</li>
+<li>C 语言运算符优先级大坑（必背）：    <ul>
+<li>在 C 里优先级顺序是 **<code>+</code> 高于 <code>&lt;&lt; / &gt;&gt;</code> 高于 <code>^</code>**！</li>
+<li>写 <code>(v1 &lt;&lt; 4) + k[0]</code> 时如果漏掉括号写成 <code>v1 &lt;&lt; 4 + k[0]</code>，编译器会算成 <code>v1 &lt;&lt; (4 + k[0])</code>！</li>
+<li>写 <code>(((v1 &lt;&lt; 4) ^ (v1 &gt;&gt; 5)) + v1)</code> 时如果漏掉外层括号，编译器会先算 <code>(v1 &gt;&gt; 5) + v1</code> 再异或！<strong>拿不准就一律加括号。</strong></li>
+</ul>
+</li>
+</ol>
+<h2><span id="base64-与魔改码表-base64原理-3-行秒解"><strong>Base64 与魔改码表 Base64（原理 + 3 行秒解）</strong></span></h2><ol>
+<li><p>底层原理：计算机字节是 8 位，Base64 字符集有 64 个字符（2^6 = 64，每个字符代表 6 位）。    </p>
+<ul>
+<li>取 8 和 6 的最小公倍数 <strong>24 位</strong>：每 <strong>3 个原始字节（3×8=24 bit）</strong> 切分成 <strong>4 组 6 位索引（4×6=24 bit）</strong>，去 64 字符表里查字符输出；不足 3 字节的末尾补 <code>=</code>。</li>
+</ul>
+</li>
+<li><p><strong>考场常见魔改套路</strong>：把标准表 <code>"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"</code> 的顺序打乱（例如倒序、大小写互换、或者代码运行时动态交换表里某几个字符）。</p>
+</li>
+<li><p>Python 提速技巧：不需要重敲移位掩码，直接用标准库字符映射表转换即可还原：  </p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">std <span class="token operator">=</span> <span class="token string">"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"</span>
+
+plain <span class="token operator">=</span> base64<span class="token punctuation">.</span>b64decode<span class="token punctuation">(</span>cipher<span class="token punctuation">.</span>translate<span class="token punctuation">(</span><span class="token builtin">str</span><span class="token punctuation">.</span>maketrans<span class="token punctuation">(</span>custom_table<span class="token punctuation">,</span> std<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></li>
+</ol>
+<h2><span id="以上四种加密的记忆和理解方式">以上四种加密的记忆和理解方式</span></h2><h4><span id="1-rc4为什么洗牌-256-次-取第三张牌"><strong>1. RC4：为什么“洗牌 256 次 + 取第三张牌”？</strong></span></h4><p>把 <code>S[0..255]</code> 想象成一副 <strong>256 张不重复的牌</strong>：</p>
+<ol>
+<li><p><strong>KSA（洗牌阶段）</strong>：</p>
+<p><code>j = (j + S[i] + key[i % len(key)]) &amp; 0xFF</code>，再交换 <code>S[i]</code> 和 <code>S[j]</code>。    </p>
+<ul>
+<li><code>i</code> 从 <code>0</code> 走到 <code>255</code> 保证<strong>每张牌至少被洗一次</strong>；</li>
+<li><code>key[i % len(key)]</code> 让短密钥不断循环重复参与洗牌；</li>
+<li>加上旧 <code>j</code> 和 <code>S[i]</code> 是为了“滚雪球”，让哪怕只改密钥 1 个字符，256 步后整副牌也彻底乱套；<code>&amp; 0xFF</code> 保证下标永远落在 <code>0..255</code>（等价 <code>% 256</code>）。</li>
+</ul>
+</li>
+<li><p><strong>PRGA（发牌异或阶段）</strong>：</p>
+<p><code>i = (i + 1) &amp; 0xFF</code>，</p>
+<p><code>j = (j + S[i]) &amp; 0xFF</code>，交换 <code>S[i]</code>和 <code>S[j]</code>，取出 </p>
+<p><code>S[(S[i] + S[j]) &amp; 0xFF]</code>。    </p>
+<ul>
+<li>为什么要绕一圈取 <strong><code>S[(S[i] + S[j]) &amp; 0xFF]</code><strong>，而不是直接用 <code>S[i]</code> 或 <code>S[j]</code>？因为直接输出会被反推出 <code>S</code> 盒当前状态；把两张牌的值加起来去摸</strong>第三张牌</strong>，攻击者就极难反推内部牌序。</li>
+<li>加密和解密完全一样，只是因为数学性质 <code>(明文 ^ 密钥流) ^ 密钥流 == 明文</code>。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h4><span id="2-tea公式这么长怎么记得住先看懂左右半块互搓feistel"><strong>2. TEA：公式这么长怎么记得住？先看懂“左右半块互搓（Feistel）”</strong></span></h4><p>TEA 一次加密 8 字节，先劈成左半边 <code>v0</code>（32 位）和右半边 <code>v1</code>（32 位）。</p>
+<p><strong>核心天才设计（为什么不用求逆函数就能解密？）</strong>：</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">加密一轮：
+
+  ① <span class="token builtin">sum</span> <span class="token operator">+=</span> delta
+
+  ② v0 <span class="token operator">=</span> v0 <span class="token operator">+</span> 搅拌器A<span class="token punctuation">(</span>v1<span class="token punctuation">,</span> <span class="token builtin">sum</span><span class="token punctuation">,</span> k0<span class="token punctuation">,</span> k1<span class="token punctuation">)</span>   ← 只拿 v1 算一个干扰数加到 v0 上，v1 本身纹丝不动！
+
+  ③ v1 <span class="token operator">=</span> v1 <span class="token operator">+</span> 搅拌器B<span class="token punctuation">(</span>v0<span class="token punctuation">,</span> <span class="token builtin">sum</span><span class="token punctuation">,</span> k2<span class="token punctuation">,</span> k3<span class="token punctuation">)</span>   ← 拿刚算出的新 v0 算一个干扰数加到 v1 上，v0 纹丝不动！<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>想一想：哪怕“搅拌器”是一个单向黑盒（根本算不回输入），解密时因为最后一步③没改过 <code>v0</code>，<strong>解密端手里此刻的 <code>v0</code> 和加密端第③步算搅拌器B时一模一样！</strong> 所以直接算一遍同一个搅拌器B，把加号变成减号 <strong><code>v1 -= 搅拌器B(...)</code></strong> 就能精准还原 <code>v1</code>；再用还原好的 <code>v1</code> 算搅拌器A，**<code>v0 -= 搅拌器A(...)</code>** 还原 <code>v0</code>。</p>
+<p><strong>再拆解“搅拌器”里面的 3 项为什么那样写</strong>： <code>((v1 &lt;&lt; 4) + k[0]) ^ (v1 + sum) ^ ((v1 &gt;&gt; 5) + k[1])</code></p>
+<ol>
+<li><p><strong><code>(v1 &lt;&lt; 4) + k[0]</code><strong>：左移 4 位把</strong>低位比特往上推</strong>，混入密钥 <code>k[0]</code>；</p>
+</li>
+<li><p><strong><code>(v1 &gt;&gt; 5) + k[1]</code><strong>：右移 5 位把</strong>高位比特往下推</strong>，混入密钥 <code>k[1]</code>；  </p>
+<blockquote>
+<p><strong>为什么要一左一右移动？</strong> 如果只做加减法，低位进位只会往左传、传不到右边；同时配 <code>&lt;&lt; 4</code> 和 <code>&gt;&gt; 5</code>，只要 <code>v1</code> 改动 1 个比特，几轮之后就会同时向左右扩散影响全部 32 位（雪崩效应）。</p>
+</blockquote>
+</li>
+<li><p>**<code>(v1 + sum)</code>**：混入轮次累加器 <code>sum</code>（<code>delta * 轮数</code>），让第 1 轮到第 32 轮每轮规则都不同。</p>
+</li>
+<li><p>**<code>delta = 0x9E3779B9</code>**：由黄金比例 ⌊232/ϕ⌋\lfloor 2^{32} / \phi \rfloor⌊232/ϕ⌋ 算出的常数，二进制 <code>0</code> 和 <code>1</code> 分布极均匀，没有简单规律。</p>
+</li>
+</ol>
+<hr>
+<h4><span id="3-xtea-到底改了哪两处对照-tea-一目了然"><strong>3. XTEA 到底改了哪两处？（对照 TEA 一目了然）</strong></span></h4><p>TEA 的毛病是每轮固定死用 <code>k[0], k[1]</code> 算 <code>v0</code>，用 <code>k[2], k[3]</code> 算 <code>v1</code>。XTEA 做了两处小改：</p>
+<ol>
+<li>**先把移位混匀再加 <code>v1</code>**：<code>(((v1 &lt;&lt; 4) ^ (v1 &gt;&gt; 5)) + v1)</code>，然后异或上 <code>(sum + k[下标])</code>。</li>
+<li><strong>用 <code>sum</code> 的不同比特位动态选 4 把钥匙之一</strong>：    <ul>
+<li><code>k</code> 一共 4 个元素（下标 <code>0, 1, 2, 3</code>，刚好是 <strong>2 个二进制位</strong>能表示的范围，所以 <code>&amp; 3</code>）；</li>
+<li>更新 <code>v0</code> 时取 <code>sum</code> 的<strong>第 0~1 位</strong>：<code>k[sum &amp; 3]</code>；</li>
+<li>中间执行 <code>sum += delta</code>；</li>
+<li>更新 <code>v1</code> 时右移 11 位取 <code>sum</code> 的<strong>第 11~12 位</strong>：<code>k[(sum &gt;&gt; 11) &amp; 3]</code>（为什么要右移 11 位？为了让 <code>v1</code> 挑密钥的节奏和 <code>v0</code> 错开，防止总是同时用到固定组合）。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h4><span id="4-魔改-base64strmaketrans-为什么-2-行就能解"><strong>4. 魔改 Base64：<code>str.maketrans</code> 为什么 2 行就能解？</strong></span></h4><ul>
+<li>标准 Base64 的本质就是一张 <strong>64 个格子的字典</strong>：把 6 位二进制数字 <code>0..63</code> 一对一换成 <code>STD_B64_TABLE[0..63]</code> 里的字符。</li>
+<li>“魔改码表”并没有改二进制切分规则，只是把这 64 个格子里的字母换成了另一套排序（比如第 0 格从 <code>'A'</code> 换成了 <code>'Z'</code>）。</li>
+<li>所以解码时根本不用自己拆位：<code>str.maketrans(CUSTOM, STD)</code> 就是把你密文里的第 <code>i</code> 号字符原封不动换回标准表第 <code>i</code> 号字符（末尾补齐用的 <code>'='</code> 不在 64 表里，会自动保持原样），再直接交给 <code>base64.b64decode</code> 一步出明文！</li>
+</ul>
+<h2><span id="编译器在-tea_encrypt-里藏了什么障眼法"><strong>编译器在 <code>tea_encrypt</code> 里藏了什么“障眼法”？</strong></span></h2><ol>
+<li>为什么 <code>sum += 0x9E3779B9</code> 在汇编里变成了 <code>sub ..., 0x61C88647</code>？<ul>
+<li>在 32 位补码里，<code>0x9E3779B9 + 0x61C88647 = 0x100000000</code>（截断后等于 <code>0</code>）。也就是说 <strong>“加一个数”和“减它的 32 位补码”结果一模一样</strong>！</li>
+<li>以后你在 IDA 里看到常量 <strong><code>0x61C88647</code></strong> 配上 <code>sub</code>、左移 4、右移 5，不要疑惑——它就是标准 TEA 的 <code>0x9E3779B9</code>！</li>
+</ul>
+</li>
+<li><code>-O0</code> vs <code>-O2</code> 优化差异：    <ul>
+<li><code>-O0</code>（调试版）会老老实实保留 <code>&lt;tea_encrypt&gt;</code> 函数名和每一次局部变量读写；</li>
+<li><code>-O2</code>（发布版）会把短小的 <code>static</code> 函数直接<strong>内联展开（Inline）</strong>进 <code>main</code> 里，甚至当输入全为常量时直接折叠成最终结果。真考场拿到的题多是去符号的优化版，所以今天先看一次对照，建立免疫。</li>
+</ul>
+</li>
+</ol>
+<h1><span id="1225-day3">12.25 DAY3</span></h1><h4><span id="aes-与国密-sm4-的分组模式-iv-与-pkcs7-填充"><strong>AES 与国密 SM4 的分组模式、IV 与 PKCS#7 填充</strong></span></h4><p>AES 和我国商用国密 SM4 都是<strong>每次处理 16 字节（128 位）的分组密码</strong>（SM4 密钥固定 16 字节，AES 常用 16/24/32 字节），但实际工程和考题中，长明文怎么切块取决于<strong>分组模式</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>工作原理</th>
+<th align="center">需要填充吗？</th>
+<th>必须注意的工程要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ECB</strong></td>
+<td>每 16 字节独立加密</td>
+<td align="center">需要</td>
+<td><strong>最弱</strong>：相同明文块必出相同密文块，会泄露数据结构规律</td>
+</tr>
+<tr>
+<td><strong>CBC</strong></td>
+<td>第 iii 块先与第 i−1i-1i−1 块密文异或再加密；第 1 块与 <strong>16 字节随机 IV</strong> 异或</td>
+<td align="center">需要</td>
+<td><strong>IV 无需保密但必须每次随机</strong>，通常明文拼在密文最前面一起传输</td>
+</tr>
+<tr>
+<td><strong>CTR</strong></td>
+<td>加密递增计数器得到密钥流，直接与明文异或</td>
+<td align="center"><strong>不需要</strong></td>
+<td>把分组密码变成流密码，可随机读写，类似 RC4 逻辑</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>PKCS#7 填充铁律（手写 Go/C 必考）</strong>：    <ul>
+<li>还差 NNN 字节凑满 16 字节，就在末尾补 NNN 个值为 <code>N</code> 的字节（比如缺 3 字节就补 <code>03 03 03</code>）。</li>
+<li><strong>第一大坑</strong>：如果明文长度<strong>恰好是 16 的整数倍</strong>（比如 16 或 32 字节），不能不补！必须额外补一整块 **16 个 <code>0x10</code>**——否则解密端看到最后一个字节刚好是 <code>0x03</code>，就分不清这是真实内容还是填充字节。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4><span id="知识点-2为什么光有-sha-256-或-aes-cbc-还不够必须上-encrypt-then-mac"><strong>知识点 2：为什么光有 SHA-256 或 AES-CBC 还不够？必须上 <code>Encrypt-then-MAC</code></strong></span></h4><ol>
+<li><strong>SHA-256 摘要 vs HMAC 认证</strong>：    <ul>
+<li>单纯把文件和 SHA-256 一起发出去，只防网络传输意外丢包，<strong>防不住主动篡改</strong>（攻击者改完密文，顺手重算一个新的 SHA-256 替换即可）。</li>
+<li><strong>HMAC-SHA256</strong> 把秘密密钥 <code>mac_key</code> 混进哈希计算里，不知道密钥的人绝对伪造不出合法的 32 字节 Tag。</li>
+</ul>
+</li>
+<li><strong>标准安全封包姿势：<code>Encrypt-then-MAC</code>（先加密后认证）</strong><ul>
+<li><strong>加密端输出</strong>：<code>IV (16B) + Ciphertext + HMAC(mac_key, IV + Ciphertext) (32B)</code>。</li>
+<li><strong>为什么要把 <code>IV</code> 也包进 HMAC？</strong> 因为 CBC 解密第一块时是 <code>Dec(C0) ^ IV</code>，如果不保护 IV，攻击者修改 IV 的某个字节就会精准翻转第一块明文！</li>
+<li><strong>解密端铁律（先验签、后解密）</strong>：先用常量时间比对函数（Python <code>hmac.compare_digest</code> / Go <code>hmac.Equal</code>，防计时侧信道）核对 HMAC；**不通过立刻拒绝，绝不碰 AES 解密与 <code>unpad</code>**（直接堵死填充异常泄露漏洞）。</li>
+<li><strong>密钥分离</strong>：<code>enc_key</code> 与 <code>mac_key</code> 必须各自独立派生（本课用 <code>SHA256("ENC:"+pwd)</code> 和 <code>SHA256("MAC:"+pwd)</code> 隔离）。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h4><span id="知识点-3非对称加密-rsa1-行-python-数学底蕴-vs-工程混合加密"><strong>知识点 3：非对称加密 RSA（1 行 Python 数学底蕴 vs 工程混合加密）</strong></span></h4><ul>
+<li><strong>数学底层（逆向 &amp; 密码题必考）</strong>：    <ul>
+<li>选两个大素数 p,qp, qp,q，令模数 n=p⋅qn = p \cdot qn=p⋅q、欧拉函数 φ(n)=(p−1)(q−1)\varphi(n) = (p-1)(q-1)φ(n)=(p−1)(q−1)；</li>
+<li>选公钥指数 eee（常见 <code>65537</code> 即 <code>0x10001</code>），算出私钥 d≡e−1(modφ(n))d \equiv e^{-1} \pmod{\varphi(n)}d≡e−1(modφ(n))；</li>
+<li><strong>加密</strong>：c=me mod nc = m^e \bmod nc=memodn；<strong>解密</strong>：m=cd mod nm = c^d \bmod nm=cdmodn。</li>
+<li>在 Python 里根本不用自己写快速幂，内置 <strong><code>pow(m, e, n)</code></strong> 原生支持任意千位大整数模幂运算。</li>
+</ul>
+</li>
+<li><strong>为什么工程里不能裸算 <code>pow(m, e, n)</code>，且不拿 RSA 直接加密大文件？</strong><ol>
+<li>裸算没有随机性（同一明文永远出同一密文），工程必须用 <strong><code>PKCS1_OAEP</code></strong> 填充；</li>
+<li>RSA 速度极慢且单次最多加密不到 nnn 长度的数据，真实软件/恶意样本永远是<strong>混合加密</strong>：用随机 AES 密钥加密大文件，再用 RSA 公钥加密这把 16 字节 AES 密钥。</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h4><span id="知识点-4每日穿插-c-内存布局reverse-amp-pwn-必看的-3-个隐藏特征"><strong>知识点 4（每日穿插 C++ 内存布局）：Reverse &amp; Pwn 必看的 3 个隐藏特征</strong></span></h4><p>今天提前编译跑一遍 day03_cpp_mem.cpp，你在 IDA 里看 C++ 程序就不再发懵：</p>
+<ol>
+<li><strong><code>std::string</code> 的短字符串优化（SSO）</strong>：本机 GCC 64 位下 <code>sizeof(std::string) == 32</code>。长度在 15 字节以内的短串<strong>直接嵌在对象内部</strong>（<code>data()</code> 地址就在对象起始地址 <code>+16</code> 字节处）；超出后才 <code>malloc</code> 到堆上。</li>
+<li><strong><code>std::vector</code> 三指针与“扩容悬垂指针”</strong>：<code>sizeof(std::vector&lt;uint32_t&gt;) == 24</code>（底层就是 <code>start</code>、<code>finish</code>、<code>end_of_storage</code> 三个 8 字节指针）。当 <code>push_back</code> 超出 <code>capacity</code> 时，它会<strong>申请新双倍堆块、搬家、然后 <code>free</code> 掉旧堆块</strong>——之前存着指向 <code>vec[0]</code> 的指针瞬间变成悬垂指针（UAF 漏洞高发点）！</li>
+<li><strong>虚函数表指针 <code>vptr</code><strong>：一旦类里出现 <code>virtual</code> 函数，编译器会在对象</strong>最开头（偏移 <code>0..7</code>）</strong>强行塞进一个 8 字节的 <code>vptr</code>，原本第 1 个成员变量 <code>magic</code> 被挤到偏移 <code>+8</code>（本机实测 <code>PlainPacket</code> 占 4B，加上一个虚函数后 <code>BasePacket</code> 暴涨到 16B）。</li>
+</ol>
+
+      </section>
+
+      
+      
+        <nav class="article-nav">
+          
+          
+            <div class="article-nav-item layout-padding">
+  <article class="card-container article-nav-card content-padding--primary soft-size--large soft-style--box">
+    
+    <div class="card-text">
+      
+        <a href="/2026/09/12/AIagent/Agentic-rag-for-dummies/" itemprop="url">
+          <h2 class="card-text--title text-ellipsis">Agent评测标准和流程全量覆盖</h2>
+        </a>
+      
+      <div class="card-text--row">Older</div>
+    </div>
+  </article>
+</div>
+          
+        </nav>
+      
+
+      <section class="page-message-container layout-padding">
+        
+
+
+  
+  
+
+  
+  
+
+
+      </section>
+    </div>
+    <div class="widget-info">
+      <section class="widget-author widget-item layout-margin content-padding--primary soft-size--large soft-style--box">
+  <div class="widget-body">
+    
+      <img class="soft-size--round soft-style--box lazy" alt="Guduyili" data-src="/img/friend_404.gif" data-original="/../../img/9c0e14447527992b401a1827d37127cd.png">
+    
+    
+      <h2>Guduyili</h2>
+    
+    
+      <p>我心匪石，不可轉也。我心匪席，不可卷也</p>
+    
+
+    <div class="count-box">
+      <div class="count-box--item">
+        <svg class="icon icon-article" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <path d="M240.51564747 647.74217627h196.07203239c16.59071043 0 30.16492806-13.57421762 30.16492805-30.16492806V165.10332731c0-33.18142087-30.16492806-60.32985613-60.32985612-60.32985611H245.04038668C225.43318342 104.7734712 210.35071939 119.85593522 210.35071939 139.46313845V617.57724821c0 16.59071043 13.57421762 30.16492806 30.16492808 30.16492806z m663.62841731-452.47392089v482.63884894c0 33.18142087-27.14843525 60.32985613-60.32985612 60.32985613H180.18579134c-33.18142087 0-60.32985613-27.14843525-60.32985612-60.32985613V195.26825538c-49.77213131 0-90.49478418 40.72265287-90.49478417 90.49478417v452.4739209c0 49.77213131 40.72265287 90.49478418 90.49478417 90.49478417h286.56681657c16.59071043 0 30.16492806 13.57421762 30.16492807 30.16492807s13.57421762 30.16492806 30.16492805 30.16492806h90.49478418c16.59071043 0 30.16492806-13.57421762 30.16492805-30.16492806s13.57421762-30.16492806 30.16492807-30.16492807h286.56681657c49.77213131 0 90.49478418-40.72265287 90.49478417-90.49478417V285.76303955c0-49.77213131-40.72265287-90.49478418-90.49478417-90.49478417zM587.41232014 647.74217627h191.54729318c19.60720323 0 34.68966726-15.08246403 34.68966729-34.68966727V134.93839925c0-16.59071043-13.57421762-30.16492806-30.16492808-30.16492805H617.57724821c-30.16492806 0-60.32985613 27.14843525-60.32985612 60.32985611v452.4739209c0 16.59071043 13.57421762 30.16492806 30.16492805 30.16492806z" fill="currentColor"></path>
+</svg>
+        <span>76</span>
+      </div>
+      <div class="count-box--item">
+        <svg class="icon icon-categories" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <path d="M900.3614811 257.09082106h-339.81629553l-67.96326003-101.9448889c-19.41807444-29.12711113-48.54518557-43.69066667-82.52681443-43.69066667H123.6385189c-53.39970333 0-97.09036999 43.69066667-97.09037113 97.09036999v582.54222222c0 53.39970333 43.69066667 97.09036999 97.09037113 97.09037002h776.7229622c53.39970333 0 97.09036999-43.69066667 97.09037113-97.09037002V354.18119104c0-53.39970333-43.69066667-97.09036999-97.09037113-97.09036998z m-97.09036999 242.72592554H220.72888889c-24.27259221 0-48.54518557-24.27259221-48.54518556-48.54518556s24.27259221-48.54518557 48.54518556-48.54518444h582.54222222c24.27259221 0 48.54518557 24.27259221 48.54518556 48.54518444s-24.27259221 48.54518557-48.54518556 48.54518556z" fill="currentColor"></path>
+</svg>
+        28
+      </div>
+      <div class="count-box--item">
+        <svg class="icon icon-tags" viewBox="0 0 1098 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <path d="M283.42180005 272q0-28.38857157-20.09142843-48.48000001t-48.47999998-20.09142842-48.48000002 20.09142842-20.09142846 48.48000001 20.09142846 48.48 48.48000002 20.09142843 48.47999998-20.09142843 20.09142843-48.48zM855.0332285 580.57142843q0 28.38857157-19.81714313 48.2057147l-263.03999997 263.58857157q-20.9142853 19.81714313-48.75428534 19.81714312-28.38857157 0-48.20571468-19.81714312l-383.04-383.58857157q-20.36571468-19.81714313-34.55999999-54.10285688t-14.19428534-62.6742853l0-222.85714313q0-27.84000002 20.36571469-48.20571469t48.2057147-20.36571466l222.85714313 0q28.38857157 0 62.6742853 14.19428529t54.65142842 34.55999999l383.04000001 382.49142843q19.81714313 20.9142853 19.81714314 48.75428532zM1060.74751475 580.57142843q0 28.38857157-19.81714313 48.2057147l-263.04 263.58857157q-20.9142853 19.81714313-48.75428531 19.81714312-19.26857155 0-31.61142843-7.47428531t-28.38857159-24.13714314l251.79428534-251.7942853q19.81714313-19.81714313 19.81714308-48.20571469 0-27.84000002-19.81714308-48.75428531l-383.04000001-382.49142845q-20.36571468-20.36571468-54.65142842-34.55999999t-62.67428532-14.19428534l120 0q28.38857157 0 62.67428532 14.19428534t54.65142842 34.55999999l383.03999998 382.49142845q19.81714313 20.9142853 19.81714314 48.75428531z" fill="currentColor"></path>
+</svg>
+        9
+      </div>
+    </div>
+  </div>
+</section>
+
+      
+
+      
+<section class="widet-notice widget-item layout-margin content-padding--primary soft-size--large soft-style--box">
+  <div class="widget-title">
+    <svg class="icon icon-notice" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <path d="M512 945.02305225v28.15620663a24.27259221 24.27259221 0 0 1-24.27259221 24.27259335H394.0352a48.54518557 48.54518557 0 0 1-41.74885888-23.78714112l-110.68302222-184.47170332a132.04290333 132.04290333 0 0 1-17.47626667-48.54518557h118.4502511a200.97706667 200.97706667 0 0 1 76.21594113 14.56355556l20.38897777 133.49925888a48.54518557 48.54518557 0 0 0 36.40888888 27.67075555l16.01991111 2.91271112a24.27259221 24.27259221 0 0 1 20.38897778 25.72894889zM997.45185223 463.45481443a194.18074112 194.18074112 0 0 1-38.8361489 116.50844445 24.75804445 24.75804445 0 0 1-36.4088889 0l-34.95253333-34.95253333a24.27259221 24.27259221 0 0 1-2.91271111-30.58346667 97.09036999 97.09036999 0 0 0 0-106.79940665 24.27259221 24.27259221 0 0 1 2.91271111-30.58346666l34.95253333-34.95253334a24.75804445 24.75804445 0 0 1 18.93262223-7.28177777 26.2144 26.2144 0 0 1 17.47626667 9.70903665A194.18074112 194.18074112 0 0 1 997.45185223 463.45481443z m-194.18074112-388.36148111v776.72296335a48.54518557 48.54518557 0 0 1-48.54518556 48.54518443h-28.64165888a48.54518557 48.54518557 0 0 1-33.98163001-14.07810332l-145.63555556-143.20829668A291.27111111 291.27111111 0 0 0 342.57730333 657.63555556H172.18370333a145.63555556 145.63555556 0 0 1-145.63555556-145.63555556v-97.09036999a145.63555556 145.63555556 0 0 1 145.63555556-145.63555556h170.3936a291.27111111 291.27111111 0 0 0 206.31703779-85.43952668l145.63555555-143.20829554a48.54518557 48.54518557 0 0 1 33.98162888-14.07810446H754.72592555a48.54518557 48.54518557 0 0 1 48.54518556 48.54518555z" fill="currentColor"></path>
+</svg>
+    <span>NOTICE</span>
+  </div>
+  <div class="widget-body">
+    <p>Warning! Warning!</p>
+  </div>
+</section>
+
+
+      <section class="widget-categories widget-item layout-margin content-padding--primary soft-size--large soft-style--box">
+  <div class="widget-title">
+    <svg class="icon icon-categories" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <path d="M900.3614811 257.09082106h-339.81629553l-67.96326003-101.9448889c-19.41807444-29.12711113-48.54518557-43.69066667-82.52681443-43.69066667H123.6385189c-53.39970333 0-97.09036999 43.69066667-97.09037113 97.09036999v582.54222222c0 53.39970333 43.69066667 97.09036999 97.09037113 97.09037002h776.7229622c53.39970333 0 97.09036999-43.69066667 97.09037113-97.09037002V354.18119104c0-53.39970333-43.69066667-97.09036999-97.09037113-97.09036998z m-97.09036999 242.72592554H220.72888889c-24.27259221 0-48.54518557-24.27259221-48.54518556-48.54518556s24.27259221-48.54518557 48.54518556-48.54518444h582.54222222c24.27259221 0 48.54518557 24.27259221 48.54518556 48.54518444s-24.27259221 48.54518557-48.54518556 48.54518556z" fill="currentColor"></path>
+</svg>
+      <span>CATEGORIES</span>
+  </div>
+  <div class="widget-body">
+    <ul class="categories-list">
+      
+        <li class="categories-list-item">
+          <a href="/categories/SQL/">
+            SQL (2)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/AI/">
+            AI (8)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/CTF/">
+            CTF (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/Go/">
+            Go (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/git/">
+            git (3)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/HCIA/">
+            HCIA (11)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/Hexo/">
+            Hexo (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/JAVA/">
+            JAVA (2)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/Linux/">
+            Linux (7)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/My-Project/">
+            My Project (2)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/Spring-boot/">
+            Spring-boot (3)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/Redis/">
+            Redis (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/Unity/">
+            Unity (2)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E5%89%8D%E7%AB%AF/">
+            前端 (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87/">
+            学习目标 (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E8%BD%AF%E4%BB%B6%E6%B5%8B%E8%AF%95/">
+            软件测试 (2)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E7%94%9F%E6%B4%BB%E6%84%9F%E6%83%B3/">
+            生活感想 (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E7%AE%97%E6%B3%95/">
+            算法 (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">
+            自动化测试 (8)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E6%97%A5%E8%AF%AD/">
+            日语 (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E9%9D%A2%E8%AF%95/">
+            面试 (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+            操作系统 (2)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E5%A4%A7%E7%89%A9/">
+            大物 (2)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/">
+            数据库 (2)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E6%A6%82%E7%BB%9F/">
+            概统 (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/">
+            线性代数 (4)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">
+            图形学 (1)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/%E8%AE%A1%E7%BB%84/">
+            计组 (1)
+          </a>
+        </li>
+        
+    </ul>
+  </div>
+</section>
+
+      <section class="widget-tags widget-item  layout-margin content-padding--primary soft-size--large soft-style--box">
+  <div class="widget-title">
+    <svg class="icon icon-tags" viewBox="0 0 1098 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <path d="M283.42180005 272q0-28.38857157-20.09142843-48.48000001t-48.47999998-20.09142842-48.48000002 20.09142842-20.09142846 48.48000001 20.09142846 48.48 48.48000002 20.09142843 48.47999998-20.09142843 20.09142843-48.48zM855.0332285 580.57142843q0 28.38857157-19.81714313 48.2057147l-263.03999997 263.58857157q-20.9142853 19.81714313-48.75428534 19.81714312-28.38857157 0-48.20571468-19.81714312l-383.04-383.58857157q-20.36571468-19.81714313-34.55999999-54.10285688t-14.19428534-62.6742853l0-222.85714313q0-27.84000002 20.36571469-48.20571469t48.2057147-20.36571466l222.85714313 0q28.38857157 0 62.6742853 14.19428529t54.65142842 34.55999999l383.04000001 382.49142843q19.81714313 20.9142853 19.81714314 48.75428532zM1060.74751475 580.57142843q0 28.38857157-19.81714313 48.2057147l-263.04 263.58857157q-20.9142853 19.81714313-48.75428531 19.81714312-19.26857155 0-31.61142843-7.47428531t-28.38857159-24.13714314l251.79428534-251.7942853q19.81714313-19.81714313 19.81714308-48.20571469 0-27.84000002-19.81714308-48.75428531l-383.04000001-382.49142845q-20.36571468-20.36571468-54.65142842-34.55999999t-62.67428532-14.19428534l120 0q28.38857157 0 62.67428532 14.19428534t54.65142842 34.55999999l383.03999998 382.49142845q19.81714313 20.9142853 19.81714314 48.75428531z" fill="currentColor"></path>
+</svg>
+    <span>TAGS</span>
+  </div>
+  <div class="widget-body">
+    <div class="tags-cloud">
+      <a href="/tags/AI/" style="font-size: 15px;" class="tags-cloud-5">AI</a> <a href="/tags/CTF/" style="font-size: 10px;" class="tags-cloud-0">CTF</a> <a href="/tags/JAVA/" style="font-size: 12.5px;" class="tags-cloud-3">JAVA</a> <a href="/tags/blog/" style="font-size: 10px;" class="tags-cloud-0">blog</a> <a href="/tags/learning/" style="font-size: 20px;" class="tags-cloud-10">learning</a> <a href="/tags/music/" style="font-size: 10px;" class="tags-cloud-0">music</a> <a href="/tags/%E5%B8%A6%E7%A0%96%E7%94%9F%E7%9A%84%E9%80%9F%E6%88%90/" style="font-size: 17.5px;" class="tags-cloud-8">带砖生的速成</a> <a href="/tags/%E6%84%9F%E6%83%B3/" style="font-size: 10px;" class="tags-cloud-0">感想</a> <a href="/tags/%E9%9D%A2%E8%AF%95/" style="font-size: 10px;" class="tags-cloud-0">面试</a>
+    </div>
+  </div>
+</section>
+    </div>
+  </article>
+</div>
+
+    <!-- footer container -->
+<footer id="footer" class="footer">
+  <div class="footer-container">
+    
+    <div class="social-icons">
+      
+        
+      
+        
+      
+        
+      
+        
+          <a href="https://github.com/guduyili" class="soft-size--primary soft-style--box" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <path d="M64.6 512c0 195.6 125.4 361.9 300.1 422.9 23.5 5.9 19.9-10.8 19.9-22.2v-77.6c-135.8 15.9-141.3-74-150.5-89-18.5-31.5-61.9-39.5-49-54.5 31-15.9 62.5 4 98.9 58 26.4 39.1 77.9 32.5 104.1 26 5.7-23.5 17.9-44.5 34.7-60.9-140.7-25.2-199.4-111.1-199.4-213.3 0-49.5 16.4-95.1 48.4-131.8-20.4-60.6 1.9-112.4 4.9-120.1 58.2-5.2 118.5 41.6 123.3 45.3 33.1-8.9 70.8-13.7 112.9-13.7 42.4 0 80.3 4.9 113.5 13.9 11.3-8.6 67.3-48.8 121.4-43.9 2.9 7.7 24.7 58.3 5.5 118.1 32.5 36.8 49 82.8 49 132.4 0 102.3-59 188.3-200.2 213.2 23.5 23.3 38.1 55.5 38.1 91.1v112.7c0.8 9 0 17.9 15.1 17.9C832.7 877 960.4 709.4 960.4 512.1c0-247.5-200.6-447.9-447.9-447.9C265 64.1 64.6 264.5 64.6 512z"></path>
+</svg>
+          </a>
+        
+      
+        
+      
+    </div>
+     
+    <p>© 2026 <a href="/" target="_blank">Guduyili</a></p>
+
+    
+
+    <p>Powered by <a href="https://hexo.io" target="_blank" rel="noopener noreferrer">Hexo</a> Theme - <a href="https://github.com/guduyili" target="_blank" rel="noopener noreferrer author">GDYL-Blog</a></p>
+
+    <p>
+      <a href="javascript:;" id="theme-light">🌞 浅色</a>
+      <a href="javascript:;" id="theme-dark">🌛 深色</a>
+      <a href="javascript:;" id="theme-auto">🤖️ 自动</a>
+    </p>
+  </div>
+</footer>
+  </div>
+
+  <div class="back-to-top-fixed soft-size--round soft-style--box">
+    <svg class="icon icon-back-to-top" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <path d="M725.333333 426.666667c-12.8 0-21.333333-4.266667-29.866667-12.8l-213.333333-213.333333c-17.066667-17.066667-17.066667-42.666667 0-59.733333s42.666667-17.066667 59.733333 0l213.333333 213.333333c17.066667 17.066667 17.066667 42.666667 0 59.733333C746.666667 422.4 738.133333 426.666667 725.333333 426.666667z"></path>
+      <path d="M298.666667 426.666667c-12.8 0-21.333333-4.266667-29.866667-12.8-17.066667-17.066667-17.066667-42.666667 0-59.733333l213.333333-213.333333c17.066667-17.066667 42.666667-17.066667 59.733333 0s17.066667 42.666667 0 59.733333l-213.333333 213.333333C320 422.4 311.466667 426.666667 298.666667 426.666667z"></path>
+      <path d="M512 896c-25.6 0-42.666667-17.066667-42.666667-42.666667L469.333333 170.666667c0-25.6 17.066667-42.666667 42.666667-42.666667s42.666667 17.066667 42.666667 42.666667l0 682.666667C554.666667 878.933333 537.6 896 512 896z"></path>
+    </svg>
+  </div>
+
+  
+  
+
+
+
+
+
+
+<!-- copy button  -->
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script>
+
+<!-- https://clipboardjs.com/ -->
+
+
+
+
+<script type="text/javascript">
+	(function () {
+		// todo
+	})();
+</script>
+
+
+
+
+
+
+
+  
+
+
+  
+
+
+  
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+  
+  <!-- 尾部用户自定义相关内容 -->
+<script>document.addEventListener("DOMContentLoaded", function() {
+  var lazyloadImages;
+
+  if ("IntersectionObserver" in window) {
+    lazyloadImages = document.querySelectorAll(".lazy");
+    var imageObserver = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var image = entry.target;
+          image.src = image.dataset.src;
+          image.classList.remove("lazy");
+          imageObserver.unobserve(image);
+        }
+      });
+    });
+
+    lazyloadImages.forEach(function(image) {
+      imageObserver.observe(image);
+    });
+  } else {  
+    var lazyloadThrottleTimeout;
+    lazyloadImages = document.querySelectorAll(".lazy");
+    
+    function lazyload () {
+      if(lazyloadThrottleTimeout) {
+        clearTimeout(lazyloadThrottleTimeout);
+      }    
+
+      lazyloadThrottleTimeout = setTimeout(function() {
+        var scrollTop = window.pageYOffset;
+        lazyloadImages.forEach(function(img) {
+            if(img.offsetTop < (window.innerHeight + scrollTop)) {
+              img.src = img.dataset.src;
+              img.classList.remove('lazy');
+            }
+        });
+        if(lazyloadImages.length == 0) { 
+          document.removeEventListener("scroll", lazyload);
+          window.removeEventListener("resize", lazyload);
+          window.removeEventListener("orientationChange", lazyload);
+        }
+      }, 20);
+    }
+
+    document.addEventListener("scroll", lazyload);
+    window.addEventListener("resize", lazyload);
+    window.addEventListener("orientationChange", lazyload);
+  }
+})
+</script>
+
+
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(e.href.match(t)||e.href.match(r))&&(e.href=a.dataset.original)})});</script><script>(r=>{r.imageLazyLoadSetting.processImages=t;var a=r.imageLazyLoadSetting.isSPA,o=r.imageLazyLoadSetting.preloadRatio||1,d=i();function i(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(t){(a||t)&&(d=i());for(var e,n=0;n<d.length;n++)0<=(e=(e=d[n]).getBoundingClientRect()).bottom&&0<=e.left&&e.top<=(r.innerHeight*o||document.documentElement.clientHeight*o)&&(()=>{var t,e,a,o,i=d[n];e=function(){d=d.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).dataset.loaded||(t.hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(a=new Image,o=t.getAttribute("data-original"),a.onload=function(){t.src=o,t.removeAttribute("data-original"),t.setAttribute("data-loaded",!0),e&&e()},a.onerror=function(){t.removeAttribute("data-original"),t.setAttribute("data-loaded",!1),t.src=o},t.src!==o&&(a.src=o)))})()}function e(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",e),r.addEventListener("resize",e),r.addEventListener("orientationchange",e)})(this);</script></body></html>
